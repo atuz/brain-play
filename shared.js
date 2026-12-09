@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=48';
+import { t } from './i18n.js?v=70';
 import {gameRuntime} from './game-runtime.js?v=48';
 import {createGameAudio} from './game-audio.js?v=48';
 import { read, write, remove } from './storage.js?v=48';

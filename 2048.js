@@ -1,7 +1,7 @@
 import {startGame} from './game-transition.js?v=48';
-import { el, button, stat, statusNode, controls, keyboardAndSwipe, sound, finish } from './shared.js?v=48';
+import { el, button, stat, statusNode, controls, keyboardAndSwipe, sound, finish } from './shared.js?v=49';
 import { normalizeMergeSettings, mergeTarget, mergeSlot, tileRank, slideBoard, hasMoves, spawn, createMergeState, restoreMergeState } from './merge-engine.js?v=48';
-import {createMotion,floatScore} from './motion.js?v=48';
+import {createMotion,floatScore} from './motion.js?v=49';
 export { slideLine, slideBoard, hasMoves, spawn } from './merge-engine.js?v=48';
 
 export function settings(ctx) {

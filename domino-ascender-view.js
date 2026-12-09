@@ -1,7 +1,7 @@
 import {baseDominoTiming} from './domino-timing.js?v=3';
 // Ascender-only DOM and animation parameters. Ordinary tile classes are not
 // attached here, so edits to their fall/landing CSS cannot animate this tile.
-import {el} from './shared.js?v=48';
+import {el} from './shared.js?v=49';
 import {dominoArtwork} from './domino-material.js?v=53';
 import {carriedDropTiming} from './domino-actions.js';
 

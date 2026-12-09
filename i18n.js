@@ -9,14 +9,21 @@ export const languages = [
   { code: 'en', name: 'English' },
 ];
 let currentLanguage = 'zh-CN';
-export const getLanguage = () => currentLanguage;
+// Module URLs may differ across entry points; in the browser the document owns the active language.
+export function getLanguage() {
+  const documentLanguage = typeof document === 'undefined' ? '' : document.documentElement?.lang;
+  return normalizeLanguage(documentLanguage) || currentLanguage;
+}
 export function normalizeLanguage(value) {
   const code = String(value || '').toLowerCase();
   if (/^zh-(tw|hk|mo|hant)/.test(code)) return 'zh-TW';
   if (code === 'zh' || /^zh-(cn|sg|hans)/.test(code)) return 'zh-CN';
   return code.startsWith('en') ? 'en' : null;
 }
-export function setLanguage(code) { currentLanguage = normalizeLanguage(code) || 'en'; }
+export function setLanguage(code) {
+  currentLanguage = normalizeLanguage(code) || 'en';
+  if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = currentLanguage;
+}
 
 const english = {
   ...rescueEnglish,
@@ -234,7 +241,7 @@ const patterns = [
   [/^第(\d+)(行|列)提示 (.+)$/, m => `${m[2] === '行' ? 'Row' : 'Column'} ${m[1]} clue: ${m[3].replaceAll('、', ', ')}`],
   [/^(.+)色星星$/, m => `${translate(m[1], 'en')} star`],
 ];
-export function translate(value, language = currentLanguage) {
+export function translate(value, language = getLanguage()) {
   const text = String(value ?? '');
   if (language === 'zh-TW') return traditional(text);
   if (language !== 'en') return text;

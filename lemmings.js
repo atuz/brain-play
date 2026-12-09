@@ -1,5 +1,5 @@
-import {el,button,sound,finish} from './shared.js?v=48';
-import {t} from './i18n.js?v=48';
+import {el,button,sound,finish} from './shared.js?v=49';
+import {t} from './i18n.js?v=70';
 import {gameRuntime} from './game-runtime.js?v=48';
 import {startGame} from './game-transition.js?v=48';
 import {lemmingLevels,lemmingChapters} from './lemmings-levels.js?v=48';

@@ -1,8 +1,8 @@
-import { el, read, write, dateSeed, seeded, toast } from './shared.js?v=48';
+import { el, read, write, dateSeed, seeded, toast } from './shared.js?v=49';
 import { games, preview } from './catalog.js?v=56';
 import { isGameReleased } from './release-games.js?v=1';
-import { languages, setLanguage, getLanguage, t } from './i18n.js?v=64';
-import { resolvePreferences, updatePreferenceURL } from './preferences.js?v=48';
+import { languages, setLanguage, getLanguage, t } from './i18n.js?v=70';
+import { resolvePreferences, updatePreferenceURL } from './preferences.js?v=49';
 
 import { connectAppHost } from './app-host.js?v=48';
 import { storage, gameCodes } from './storage.js?v=48';
@@ -33,7 +33,6 @@ const initialNavigationReason=performance.getEntriesByType('navigation')[0]?.typ
 
 function applyDocumentPreferences() {
   document.documentElement.dataset.theme=appHost.configuration.config.theme||'light';
-  document.documentElement.lang = getLanguage();
   document.documentElement.dataset.motion = read('animations', true) ? 'on' : 'off';
   document.querySelector('.skip').textContent = t('跳到主要内容');
 }
@@ -168,16 +167,16 @@ function showSettings() {
 }
 
 const mounts = {
-  lemmings: () => import('./lemmings.js?v=48'),
-  zeek: () => import('./zeek.js?v=48'),
-  atom: () => import('./atom.js?v=48'),
-  laser: () => import('./laser.js?v=48'),
-  machine: () => import('./machine.js?v=48'),
-  domino: () => import('./domino.js?v=331'),
-  '2048': () => import('./2048.js?v=48'), twentyfour: () => import('./twentyfour.js?v=48'),
-  lights: () => import('./lights.js?v=48'), fifteen: () => import('./fifteen.js?v=48'),
-  pipes: () => import('./pipes.js?v=48'), nonogram: () => import('./nonogram.js?v=55'),
-  link: () => import('./link.js?v=48'), stars: () => import('./stars.js?v=48'), guess: () => import('./guess.js?v=48'),
+  lemmings: () => import('./lemmings.js?v=49'),
+  zeek: () => import('./zeek.js?v=49'),
+  atom: () => import('./atom.js?v=49'),
+  laser: () => import('./laser.js?v=49'),
+  machine: () => import('./machine.js?v=49'),
+  domino: () => import('./domino.js?v=332'),
+  '2048': () => import('./2048.js?v=49'), twentyfour: () => import('./twentyfour.js?v=49'),
+  lights: () => import('./lights.js?v=49'), fifteen: () => import('./fifteen.js?v=49'),
+  pipes: () => import('./pipes.js?v=49'), nonogram: () => import('./nonogram.js?v=56'),
+  link: () => import('./link.js?v=49'), stars: () => import('./stars.js?v=49'), guess: () => import('./guess.js?v=49'),
 };
 
 async function route(scroll = true) {

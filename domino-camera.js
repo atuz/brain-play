@@ -1,6 +1,6 @@
-import {el} from './shared.js?v=48';
-import {t} from './i18n.js?v=58';
-import {motionEnabled} from './motion.js?v=48';
+import {el} from './shared.js?v=49';
+import {t} from './i18n.js?v=70';
+import {motionEnabled} from './motion.js?v=49';
 import {gameRuntime} from './game-runtime.js?v=48';
 
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));

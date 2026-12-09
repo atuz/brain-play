@@ -1,7 +1,7 @@
 import {startGame} from './game-transition.js?v=48';
-import {el,button,stat,statusNode,sound,finish} from './shared.js?v=48';
-import {createMotion} from './motion.js?v=48';
-import {t} from './i18n.js?v=48';
+import {el,button,stat,statusNode,sound,finish} from './shared.js?v=49';
+import {createMotion} from './motion.js?v=49';
+import {t} from './i18n.js?v=70';
 
 // Original 5×5 pixel-art puzzles. Symmetries and enlarged boards form the
 // larger fixed banks; each bank keeps its own stable level ordering.

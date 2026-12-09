@@ -1,4 +1,4 @@
-import {motionEnabled} from './motion.js?v=48';
+import {motionEnabled} from './motion.js?v=49';
 import {gameRuntime,animationFinished} from './game-runtime.js?v=48';
 import {dominoMaterial} from './domino-material.js?v=52';
 

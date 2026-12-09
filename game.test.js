@@ -141,6 +141,22 @@ test('language changes preserve country, query parameters and game route',()=>{
   assert.equal(url.searchParams.get('source'),'app');assert.equal(url.hash,'#/game/link');
   assert.equal(resolvePreferences('https://example.com/',{language:'en'},['zh-CN']).language,'en');
 });
+test('visible translations share the selected language across module URLs', async t => {
+  const settings = await import('./i18n.js?language-test=settings');
+  const renderer = await import('./i18n.js?language-test=renderer');
+  const previous = globalThis.document;
+  t.after(() => {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  });
+  globalThis.document = {documentElement: {lang: 'zh-CN'}};
+  settings.setLanguage('en');
+  assert.equal(renderer.t('水果连连看'), 'Fruit Link');
+  settings.setLanguage('zh-TW');
+  assert.equal(renderer.t('水果连连看'), '水果連連看');
+  settings.setLanguage('zh-CN');
+  assert.equal(renderer.t('水果连连看'), '水果连连看');
+});
 test('UI translations include dynamic game feedback and accessible labels',()=>{
   assert.equal(translate('帮助 选择 撤销 减 灯','zh-TW'),'幫助 選擇 撤銷 減 燈');
   assert.equal(translate('设置','en'),'Settings');assert.equal(translate('设置','zh-TW'),'設定');

@@ -1,8 +1,8 @@
 import {startGame} from './game-transition.js?v=48';
 import {gameRuntime,animationFinished} from './game-runtime.js?v=48';
-import {createMotion} from './motion.js?v=48';
-import { t } from './i18n.js?v=48';
-import { el, button, stat, statusNode, sound, finish } from './shared.js?v=48';
+import {createMotion} from './motion.js?v=49';
+import { t } from './i18n.js?v=70';
+import { el, button, stat, statusNode, sound, finish } from './shared.js?v=49';
 import {
   calculate, createRound, displayOp, formatFraction, generate24,
   mergeRound, plan24, resetRound, restoreRound, undoRound,
